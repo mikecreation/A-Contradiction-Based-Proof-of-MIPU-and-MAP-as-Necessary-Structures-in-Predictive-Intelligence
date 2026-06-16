@@ -1,0 +1,645 @@
+\documentclass[12pt]{article}
+
+% ---------- Core packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor=ZotBlue,citecolor=ZotPurple,urlcolor=ZotBlue]{hyperref}
+
+% ---------- Spacing ----------
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.25em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.25em,topsep=0.25em}
+
+% ---------- Palette ----------
+\definecolor{ZotNavy}{HTML}{0B1020}
+\definecolor{ZotDeep}{HTML}{111827}
+\definecolor{ZotBlue}{HTML}{2563EB}
+\definecolor{ZotCyan}{HTML}{06B6D4}
+\definecolor{ZotAmber}{HTML}{F59E0B}
+\definecolor{ZotGold}{HTML}{D97706}
+\definecolor{ZotGreen}{HTML}{059669}
+\definecolor{ZotMint}{HTML}{10B981}
+\definecolor{ZotRed}{HTML}{DC2626}
+\definecolor{ZotPurple}{HTML}{7C3AED}
+\definecolor{ZotLav}{HTML}{EDE9FE}
+\definecolor{ZotBlueSoft}{HTML}{EFF6FF}
+\definecolor{ZotAmberSoft}{HTML}{FFFBEB}
+\definecolor{ZotGreenSoft}{HTML}{ECFDF5}
+\definecolor{ZotRedSoft}{HTML}{FEF2F2}
+\definecolor{ZotGray}{HTML}{4B5563}
+\definecolor{ZotLine}{HTML}{CBD5E1}
+
+% ---------- Headers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{ZotGray}{MIPU/MAP Contradiction Bounds}}
+\rhead{\textcolor{ZotGray}{Michael Zot}}
+\cfoot{\textcolor{ZotGray}{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ZotLine}\leaders\hrule height \headrulewidth\hfill}}
+
+% ---------- Section styling ----------
+\titleformat{\section}{\Large\bfseries\color{ZotNavy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ZotBlue}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ZotPurple}}{\thesubsubsection}{0.6em}{}
+
+% ---------- Box styles ----------
+\tcbset{
+  sharp corners,
+  boxrule=0.8pt,
+  enhanced,
+  breakable,
+  before skip=0.9em,
+  after skip=0.9em
+}
+
+\newtcolorbox{abstractbox}{
+  colback=ZotNavy,
+  colframe=ZotCyan,
+  coltext=white,
+  boxrule=1.3pt,
+  arc=1.5mm,
+  left=1.1em,right=1.1em,top=1.0em,bottom=1.0em,
+  title=\textbf{Highlighted Abstract},
+  coltitle=white,
+  fonttitle=\bfseries
+}
+
+\newtcolorbox{keybox}[1]{
+  colback=ZotBlueSoft,
+  colframe=ZotBlue,
+  coltext=ZotDeep,
+  title=\textbf{#1},
+  coltitle=white,
+  fonttitle=\bfseries,
+  attach boxed title to top left={xshift=0.7em,yshift=-2mm},
+  boxed title style={colback=ZotBlue,colframe=ZotBlue,arc=1mm}
+}
+
+\newtcolorbox{definitionbox}[1]{
+  colback=ZotGreenSoft,
+  colframe=ZotGreen,
+  coltext=ZotDeep,
+  title=\textbf{Definition: #1},
+  coltitle=white,
+  fonttitle=\bfseries,
+  attach boxed title to top left={xshift=0.7em,yshift=-2mm},
+  boxed title style={colback=ZotGreen,colframe=ZotGreen,arc=1mm}
+}
+
+\newtcolorbox{theorembox}[1]{
+  colback=ZotAmberSoft,
+  colframe=ZotAmber,
+  coltext=ZotDeep,
+  title=\textbf{#1},
+  coltitle=ZotNavy,
+  fonttitle=\bfseries,
+  attach boxed title to top left={xshift=0.7em,yshift=-2mm},
+  boxed title style={colback=ZotAmber,colframe=ZotAmber,arc=1mm}
+}
+
+\newtcolorbox{warningbox}[1]{
+  colback=ZotRedSoft,
+  colframe=ZotRed,
+  coltext=ZotDeep,
+  title=\textbf{#1},
+  coltitle=white,
+  fonttitle=\bfseries,
+  attach boxed title to top left={xshift=0.7em,yshift=-2mm},
+  boxed title style={colback=ZotRed,colframe=ZotRed,arc=1mm}
+}
+
+\newtcolorbox{takeawaybox}[1]{
+  colback=ZotLav,
+  colframe=ZotPurple,
+  coltext=ZotDeep,
+  title=\textbf{#1},
+  coltitle=white,
+  fonttitle=\bfseries,
+  attach boxed title to top left={xshift=0.7em,yshift=-2mm},
+  boxed title style={colback=ZotPurple,colframe=ZotPurple,arc=1mm}
+}
+
+% ---------- Theorem labels ----------
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+% ---------- Macros ----------
+\newcommand{\MIPU}{\textnormal{\textsc{MIPU}}}
+\newcommand{\MAP}{\textnormal{\textsc{MAP}}}
+\newcommand{\Ssys}{\mathcal{S}}
+\newcommand{\States}{\mathcal{Z}}
+\newcommand{\Inputs}{\mathcal{X}}
+\newcommand{\Pred}{\mathcal{P}}
+\newcommand{\Updates}{\mathcal{U}}
+\newcommand{\Patterns}{\mathcal{A}}
+\newcommand{\Coherent}{\operatorname{Coherent}}
+\newcommand{\Scope}{\operatorname{Scope}}
+\newcommand{\Eff}{\operatorname{Eff}}
+
+% ---------- Title ----------
+\title{\vspace{-1.2cm}\textbf{A Contradiction-Based Proof of MIPU and MAP as Necessary Structures in Predictive Intelligence}\\[0.35em]
+\large Minimal Irreversible Predictive Updates and Maximal Anticipatory Patterns as Lower and Upper Bounds of Learning Systems}
+\author{\textbf{Michael Zot}\\
+ZotBot Research Initiative\\
+ORCID: 0009-0001-9194-938X\\
+Email: \href{mailto:mike@zotbot.ai}{\texttt{mike@zotbot.ai}}}
+\date{June 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstractbox}
+\textbf{Abstract.} This paper gives a contradiction-based argument for two proposed structures of predictive intelligence: the \MIPU{} and the \MAP{}. A \MIPU{} is defined as a minimal integrated update that changes future prediction and cannot be removed without losing that learned predictive change. A \MAP{} is defined as a maximal coherent anticipatory pattern available to a system under its data, memory, time, and computational limits. The central result is direct: \textcolor{ZotAmber}{\textbf{if learning occurs, some \MIPU{}-like structure must exist; if anticipation occurs, some \MAP{}-like structure must exist.}} The argument does not rely on a special biological substrate, a particular machine-learning architecture, or a private vocabulary. It follows from the conditions required for learning and anticipation to be distinguishable from storage, reaction, noise, or hallucinated patterning. The paper then derives a bounded account of predictive intelligence: below \MIPU{}, exposure fails to become learning; above \MIPU{}, evidence is over-absorbed; below \MAP{}, the system misses valid structure; above \MAP{}, the system invents structure. MIPU and MAP therefore describe a lower and upper bound on valid predictive change. The paper closes with testable consequences for human learning, large language models, manipulation detection, and scientific explanation.
+\end{abstractbox}
+
+\begin{keybox}{One-sentence result}
+If a finite system truly learns, it must contain a minimal necessary prediction-changing update; if it truly anticipates, it must contain a maximal coherent future-facing pattern available to that system.
+\end{keybox}
+
+\textbf{Keywords:} MIPU, MAP, predictive intelligence, learning theory, anticipation, proof by contradiction, model update, active inference, pattern coherence, overfitting, hallucination.
+
+\section{Introduction}
+
+A system can receive information without learning from it. It can store a sentence, copy a file, recite a rule, or repeat a label while its future predictions remain unchanged. A system can also connect too much. One event can become a false universal rule. One coincidence can become a manufactured pattern. Both failures point to the same deeper problem: intelligence needs boundaries around how information becomes prediction.
+
+This paper formalizes two such boundaries:
+
+\begin{itemize}
+  \item \textbf{Minimal Irreversible Predictive Update (\MIPU{})}: the smallest integrated update that changes future prediction.
+  \item \textbf{Maximal Anticipatory Pattern (\MAP{})}: the widest coherent pattern the system can use to anticipate future states without adding unsupported structure.
+\end{itemize}
+
+The argument is intentionally substrate-neutral. It applies to humans, animals, artificial agents, institutions, and any finite predictive system that updates from input and acts under uncertainty. The terms \MIPU{} and \MAP{} are new labels for two necessary structures: one at the level of update, the other at the level of anticipatory pattern.
+
+The proof strategy is contradiction. Assume learning occurs without a \MIPU{}. The assumption breaks once learning is defined as a change in future prediction. Assume anticipation occurs without a \MAP{}. That assumption breaks once anticipation is separated from bare reaction.
+
+\begin{takeawaybox}{Main claim}
+\MIPU{} and \MAP{} are not optional metaphors for intelligence. Under the definitions used here, they are necessary structures. A system that learns must make some minimal integrated predictive update. A system that anticipates must use some maximal coherent pattern available to its limits.
+\end{takeawaybox}
+
+\section{Background and motivation}
+
+Predictive views of mind and machine are already central in cognitive science, neuroscience, cybernetics, control theory, Bayesian inference, and machine learning. Cybernetics treated behavior as feedback control \citep{wiener1948cybernetics,ashby1956introduction}. Information theory gave a formal language for uncertainty and signal compression \citep{shannon1948mathematical}. Bayesian and causal approaches explained how belief and intervention can be updated under evidence \citep{jaynes2003probability,pearl2009causality}. Predictive processing and active inference describe perception and action as prediction-error minimization under generative models \citep{friston2010free,clark2013whatever,hohwy2013predictive}. Machine learning formalizes generalization, value update, and performance under sampled experience \citep{vapnik1998statistical,sutton2018reinforcement}.
+
+These traditions often describe mechanisms of prediction and adaptation. The present paper asks a narrower structural question:
+
+\begin{quote}
+What must exist for learning and anticipation to be possible at all?
+\end{quote}
+
+The answer proposed here is a pair of bounds. \MIPU{} handles the lower bound of real learning: information must change future prediction in an integrated way. \MAP{} handles the upper bound of coherent anticipation: pattern expansion must stop before unsupported structure enters.
+
+This distinction helps separate four common failures:
+
+\begin{enumerate}
+  \item \textbf{No update}: input is encountered but never integrated.
+  \item \textbf{Over-update}: input is integrated with more meaning than the evidence warrants.
+  \item \textbf{Under-patterning}: the system sees only local fragments and misses the larger predictive structure.
+  \item \textbf{Over-patterning}: the system connects events beyond warranted evidence.
+\end{enumerate}
+
+In ordinary language, a person can hear the lesson and still not change. Another person can learn the wrong lesson too strongly. A model can answer the local prompt while missing the frame. Another model can hallucinate a bridge between unrelated facts. MIPU/MAP gives these failures one shared skeleton.
+
+\section{Formal setting}
+
+This section gives the minimal formal setup needed for the proofs.
+
+\begin{definitionbox}{Finite predictive system}
+A finite predictive system is a tuple
+\[
+\Ssys = (\States, \Inputs, \Pred, \Updates),
+\]
+where \(\States\) is a finite or finitely represented set of internal states, \(\Inputs\) is a set of possible inputs, \(\Pred\) maps internal states to predictive behavior, and \(\Updates\) is the set of possible state transitions caused by input.
+\end{definitionbox}
+
+The predictive behavior \(\Pred(z)\) can include expectations, classifications, actions, avoidance tendencies, next-token distributions, policy choices, or any future-facing behavior that can be compared before and after input. The framework does not require all systems to predict in the same format. It only requires that predictive behavior can differ across states.
+
+\begin{definitionbox}{Learning event}
+A learning event occurs when an input \(x\in\Inputs\) changes the system from state \(z_1\) to state \(z_2\) such that
+\[
+\Pred(z_1) \neq \Pred(z_2)
+\]
+under a task-relevant comparison. If predictive behavior does not change, the system may have stored or copied information, but it has not learned in the strong predictive sense used in this paper.
+\end{definitionbox}
+
+This definition is deliberately strict. A notebook can store a fact without learning it. A database can hold a record without changing its predictive behavior. A language model context window can contain a statement while still failing to route future reasoning through that statement. Strong learning requires integration into future prediction.
+
+\begin{definitionbox}{Integrated update}
+An update \(U\in\Updates\) is integrated when removing its effective contribution would remove the learned predictive change. If the update can be deleted, ignored, or projected away with no loss of the learned predictive behavior, then the information was held rather than integrated.
+\end{definitionbox}
+
+\begin{definitionbox}{Effective support of an update}
+Let \(U\) be the total causal update caused by input. Its effective support, written \(\Eff(U)\), is the set of update-components that are necessary for the observed predictive change. Components that can be removed while preserving the predictive change are excluded from \(\Eff(U)\).
+\end{definitionbox}
+
+The word ``component'' can refer to a synaptic change, a parameter adjustment, a symbolic rule, a memory trace, a routing alteration, a policy change, a compressed representation, or another finite causal contribution. The proof only needs the update to have a finite causal trace or finite representation at the level of analysis.
+
+\section{Definition of MIPU}
+
+\begin{definitionbox}{Minimal Irreversible Predictive Update}
+A Minimal Irreversible Predictive Update, or \MIPU{}, is any inclusion-minimal integrated update-component or update-bundle \(m\subseteq U\) such that removing \(m\) destroys the learned predictive change:
+\[
+\Pred(z_1) \neq \Pred(z_2), \quad \text{but} \quad \Pred(z_1) = \Pred(z_2 \setminus m)
+\]
+under the relevant test. Minimality means no proper sub-bundle of \(m\) is sufficient to preserve the same learned predictive change.
+\end{definitionbox}
+
+A \MIPU{} does not have to be a single atom. In many systems, the smallest necessary predictive change is a bundle. The key property is not physical size. The key property is irreducibility under predictive effect.
+
+\begin{keybox}{Plain-language version}
+A \MIPU{} is the smallest piece of an update that actually changes what the system will expect, choose, classify, or prepare for next.
+\end{keybox}
+
+The term ``irreversible'' means functionally irreversible at the level of learned prediction. It does not require that physics cannot reverse microscopic states. It means that removing the update would remove the acquired predictive change. The system can forget, retrain, suppress, or overwrite later, but the original learning event still had a necessary update at the time it occurred.
+
+\section{Theorem 1: learning implies MIPU}
+
+\begin{theorembox}{Theorem 1: Necessity of MIPU}
+For any finite predictive system, if a learning event occurs, then at least one \MIPU{} exists for that learning event.
+\end{theorembox}
+
+\begin{proof}
+Assume for contradiction that a learning event occurs but no \MIPU{} exists.
+
+By definition of learning, the system moves from \(z_1\) to \(z_2\) after input \(x\), and the predictive behavior changes:
+\[
+\Pred(z_1) \neq \Pred(z_2).
+\]
+Therefore some update \(U\) caused a task-relevant predictive difference.
+
+If \(U\) has no component that affects prediction, then removing \(U\) would not change predictive behavior. That would imply
+\[
+\Pred(z_1)=\Pred(z_2),
+\]
+contradicting the assumption that learning occurred.
+
+So \(U\) has at least one effective component. Let \(\mathcal{E}\) be the family of nonempty sub-bundles of \(U\) whose removal destroys the learned predictive change. Since the system has a finite causal trace or finite representation at this level, \(\mathcal{E}\) is finite and nonempty. Every finite nonempty partially ordered set contains at least one inclusion-minimal element.
+
+Let \(m\in\mathcal{E}\) be such an inclusion-minimal element. Removing \(m\) destroys the learned predictive change, and no proper sub-bundle of \(m\) does so. Therefore \(m\) is a minimal integrated prediction-changing update. By definition, \(m\) is a \MIPU{}.
+
+This contradicts the assumption that learning occurred without any \MIPU{}. Therefore, if learning occurs, at least one \MIPU{} exists.
+\end{proof}
+
+\begin{takeawaybox}{Interpretation}
+To deny \MIPU{} under this definition, one must deny that learning changes future prediction, deny that predictive change requires an update, deny that effective parts can be separated from ineffective parts, or deny finite causal representation. Those exits are expensive.
+\end{takeawaybox}
+
+\section{Boundary analysis for MIPU}
+
+The theorem proves existence. The boundary analysis explains failure.
+
+\subsection{Below MIPU: exposure without learning}
+
+Below \MIPU{}, input touches the system without changing future prediction. The person hears advice and repeats the old behavior. The model sees an instruction and answers as if the instruction never entered the map. The institution receives a report and changes no policy. Input arrived, but the predictive state did not change.
+
+\begin{warningbox}{Sub-MIPU failure}
+Sub-MIPU exposure occurs when information is present but not integrated. The signal appears in memory, context, notes, or surface language, yet it does not alter future prediction or action.
+\end{warningbox}
+
+\subsection{Above MIPU: over-absorbed evidence}
+
+A system can also update too much from too little evidence. One betrayal becomes a rule about all people. One failed prompt becomes a claim about all models. One coincidence becomes a hidden system. In this case, the update crossed the necessary boundary and absorbed unsupported structure.
+
+\begin{warningbox}{Supra-MIPU failure}
+Supra-MIPU distortion occurs when a system makes a real predictive update, but the update carries more meaning than the evidence supports. The system learned, but it learned too much from too little.
+\end{warningbox}
+
+\subsection{MIPU as the lower bound of valid learning}
+
+\MIPU{} therefore marks the lower bound of real predictive learning. Below it, information fails to integrate. Above the justified update size, information becomes distortion. This gives \MIPU{} a diagnostic role:
+
+\begin{quote}
+Valid learning requires enough update to change future prediction, but not so much update that evidence turns into false generalization.
+\end{quote}
+
+\section{Definition of MAP}
+
+Anticipation differs from reaction. Reaction responds to what has already happened. Anticipation uses current information to restrict what may happen next. That requires a pattern across time or state-space.
+
+\begin{definitionbox}{Anticipatory pattern}
+An anticipatory pattern is a structured relation \(A\in\Patterns\) that uses present or past information to constrain possible future states, actions, risks, or outcomes.
+\end{definitionbox}
+
+\begin{definitionbox}{Coherence}
+A pattern \(A\) is coherent for a system when it improves or constrains anticipation without adding unsupported connections. Coherence is evaluated relative to available evidence, task, memory, computational limits, and error tolerance.
+\end{definitionbox}
+
+\begin{definitionbox}{Pattern scope}
+The scope of a pattern, \(\Scope(A)\), is the amount of valid future-relevant structure the pattern includes. Larger scope is better only while coherence is preserved.
+\end{definitionbox}
+
+\begin{definitionbox}{Maximal Anticipatory Pattern}
+A Maximal Anticipatory Pattern, or \MAP{}, is any maximal coherent anticipatory pattern available to a system under its constraints. Formally, \(A^*\in\Patterns\) is a \MAP{} when \(A^*\) is coherent and there is no accessible coherent pattern \(B\) such that
+\[
+\Scope(A^*) < \Scope(B).
+\]
+\end{definitionbox}
+
+A \MAP{} may not be globally unique. A system can have several maximal coherent anticipatory patterns for different tasks, time-scales, or evidence boundaries. The claim is existence of maximal coherent structure under bounded access, not uniqueness across all possible worlds.
+
+\begin{keybox}{Plain-language version}
+A \MAP{} is the biggest future-facing pattern the system can safely use before it starts making things up.
+\end{keybox}
+
+\section{Theorem 2: anticipation implies MAP}
+
+\begin{theorembox}{Theorem 2: Necessity of MAP}
+For any finite predictive system, if an anticipation event occurs, then at least one \MAP{} exists relative to the system's available evidence, task, and constraints.
+\end{theorembox}
+
+\begin{proof}
+Assume for contradiction that the system anticipates but no \MAP{} exists.
+
+By definition, anticipation requires using present or past information to constrain future possibilities. If no anticipatory pattern exists, the system can only react to input after it appears. That would be reaction, not anticipation. Therefore, at least one coherent anticipatory pattern exists. Call the family of accessible coherent anticipatory patterns \(\mathcal{C}\).
+
+Since the system is finite or finitely represented under the relevant task, \(\mathcal{C}\) is nonempty and bounded by the system's data, memory, time, and computation. Order \(\mathcal{C}\) by valid anticipatory scope. A finite nonempty partially ordered set has at least one maximal element.
+
+Let \(A^*\) be a maximal element of \(\mathcal{C}\). It is coherent, and no accessible coherent pattern has strictly greater valid anticipatory scope. By definition, \(A^*\) is a \MAP{}.
+
+This contradicts the assumption that anticipation occurs without any \MAP{}. Therefore, if anticipation occurs, at least one \MAP{} exists.
+\end{proof}
+
+\begin{takeawaybox}{Interpretation}
+To deny \MAP{} under this definition, one must claim that anticipation needs no pattern, that valid pattern scope has no boundary in a finite system, or that unsupported pattern expansion remains coherent. Those claims collapse anticipation into reaction or hallucination.
+\end{takeawaybox}
+
+\section{Boundary analysis for MAP}
+
+\subsection{Below MAP: missed structure}
+
+Below \MAP{}, a system uses a pattern that is too narrow. It may be locally correct and globally wrong. It may interpret a sentence while missing the conversation frame. It may judge a manipulator by isolated words while missing timing, incentive, role, audience, repetition, and concealment strategy.
+
+\begin{warningbox}{Sub-MAP failure}
+Sub-MAP blindness occurs when a system has a valid local pattern but fails to include available broader structure required for accurate anticipation.
+\end{warningbox}
+
+\subsection{Above MAP: manufactured structure}
+
+Above \MAP{}, the system connects beyond what the evidence supports. The result can look intelligent because it has shape, reach, and narrative force. Yet the added links are unsupported. In humans this can become paranoia or false certainty. In machine systems it can become hallucinated explanation. In institutions it can become policy built from a bad causal story.
+
+\begin{warningbox}{Supra-MAP failure}
+Supra-MAP hallucination occurs when a system expands a pattern beyond coherent evidence and begins treating unsupported links as predictive structure.
+\end{warningbox}
+
+\section{The bounded interval of predictive intelligence}
+
+The two proofs combine into a bounded account of intelligence.
+
+\begin{theorembox}{Theorem 3: Bounded predictive intelligence}
+Any finite system capable of integrated learning and anticipation must operate between a lower bound of valid predictive update and an upper bound of coherent pattern expansion. The lower bound is \MIPU{}. The upper bound is \MAP{}.
+\end{theorembox}
+
+\begin{proof}
+By Theorem 1, any learning event requires at least one \MIPU{}. Without such an update, predictive behavior does not change in an integrated way. By Theorem 2, any anticipation event requires at least one \MAP{}. Without such a pattern, the system either reacts without anticipation or expands into unsupported structure. Therefore, a finite system that both learns and anticipates requires \MIPU{}-like and \MAP{}-like structures. The system must update enough to learn and pattern broadly enough to anticipate, while avoiding over-update and over-patterning. This defines a bounded interval of valid predictive intelligence.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.25cm, every node/.style={font=\small}]
+  \node[draw=ZotRed,fill=ZotRedSoft,rounded corners,minimum width=3.0cm,minimum height=1.0cm,align=center] (submipu) {Below \MIPU{}\\exposure without learning};
+  \node[draw=ZotGreen,fill=ZotGreenSoft,rounded corners,minimum width=3.0cm,minimum height=1.0cm,align=center,right=0.55cm of submipu] (mipu) {\MIPU{}\\valid update begins};
+  \node[draw=ZotBlue,fill=ZotBlueSoft,rounded corners,minimum width=3.0cm,minimum height=1.0cm,align=center,right=0.55cm of mipu] (corridor) {Predictive corridor\\learning and anticipation};
+  \node[draw=ZotPurple,fill=ZotLav,rounded corners,minimum width=3.0cm,minimum height=1.0cm,align=center,right=0.55cm of corridor] (map) {\MAP{}\\coherent pattern limit};
+  \node[draw=ZotRed,fill=ZotRedSoft,rounded corners,minimum width=3.0cm,minimum height=1.0cm,align=center,right=0.55cm of map] (supramap) {Above \MAP{}\\invented structure};
+
+  \draw[-{Latex[length=3mm]},thick,ZotGray] (submipu) -- (mipu);
+  \draw[-{Latex[length=3mm]},thick,ZotGray] (mipu) -- (corridor);
+  \draw[-{Latex[length=3mm]},thick,ZotGray] (corridor) -- (map);
+  \draw[-{Latex[length=3mm]},thick,ZotGray] (map) -- (supramap);
+
+  \node[below=0.35cm of mipu,align=center,text=ZotGreen] {lower bound};
+  \node[below=0.35cm of map,align=center,text=ZotPurple] {upper bound};
+\end{tikzpicture}%
+}
+\caption{The MIPU/MAP corridor. Valid predictive intelligence requires enough update to change future prediction and enough pattern scope to anticipate, while avoiding over-update and unsupported pattern expansion.}
+\label{fig:corridor}
+\end{figure}
+
+\section{Failure taxonomy}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Region} & \textbf{Failure mode} & \textbf{Observable signature} \\
+\midrule
+Below \MIPU{} & Exposure without integration & The system can repeat the input but future prediction, choice, classification, or behavior stays unchanged. \\
+At \MIPU{} & Minimal valid learning & A smallest necessary update changes future prediction without extra unsupported meaning. \\
+Above justified \MIPU{} & Over-update & A narrow input causes broad false generalization, overcorrection, or rigid new belief. \\
+Below \MAP{} & Under-patterning & The system handles local facts while missing broader frame, incentive, context, or time relation. \\
+At \MAP{} & Maximal coherent anticipation & The system uses the widest available valid structure without adding fake links. \\
+Above \MAP{} & Over-patterning & The system invents relations, bridges, motives, or causes beyond available evidence. \\
+\bottomrule
+\end{tabularx}
+\caption{MIPU/MAP failure taxonomy. The framework distinguishes lack of integration, excessive updating, narrow patterning, and unsupported pattern expansion.}
+\label{tab:taxonomy}
+\end{table}
+
+\section{What the proof establishes}
+
+The proof establishes necessity at the structural level. It does not prove every empirical claim that might be built from MIPU/MAP. This distinction is important.
+
+\begin{keybox}{Proven by contradiction}
+Under the definitions in this paper, learning implies the existence of a \MIPU{}-like structure, and anticipation implies the existence of a \MAP{}-like structure.
+\end{keybox}
+
+\begin{warningbox}{Not automatically proven}
+Specific applications still require demonstrations. For example, MIPU/MAP applied to therapy-speak camouflage, large language model frame recovery, social media distribution, or scientific discovery must be tested through cases, experiments, audits, or predictive comparisons.
+\end{warningbox}
+
+This is not a weakness. It separates the logical foundation from the empirical tower. The foundation says the structures are unavoidable once learning and anticipation are defined in predictive terms. The tower tests whether the framework gives better explanations and predictions in real domains.
+
+\section{Consequences for artificial systems}
+
+Large language models can show both MIPU and MAP failures. A model may receive a correction inside the conversation and still fail to route later answers through that correction. That is sub-MIPU behavior at the conversation-state level. The input is present in context, but it does not function as an integrated predictive update.
+
+A model can also over-absorb a correction. One user preference can be exaggerated into a rigid rule that breaks the next task. That is supra-MIPU behavior.
+
+Frame failures often show MAP issues. A model may answer the immediate question while missing the governing frame already present in prior turns. That is sub-MAP behavior. In the other direction, a model may build a smooth explanation by connecting facts the source does not support. That is supra-MAP hallucination.
+
+\begin{takeawaybox}{LLM diagnostic use}
+MIPU/MAP can be used as an audit vocabulary for model errors: did the system fail to integrate a correction, over-integrate it, miss the broader frame, or invent a broader frame?
+\end{takeawaybox}
+
+\section{Consequences for human learning and manipulation detection}
+
+Human learning also fits the same bounds. A person can consume warnings about manipulation and still fail to detect it in live interaction. The content was stored, yet the predictive map did not change. That is sub-MIPU exposure.
+
+A person can also overlearn. After one harmful experience, the system may classify harmless signals as danger. The update becomes too broad. That is supra-MIPU distortion.
+
+Manipulation detection requires MAP discipline. Too little pattern misses the manipulator's strategy. Too much pattern turns uncertainty into false certainty. A valid detector must include timing, incentives, repeated behavior, audience, concealment, contradictions, and cost of being wrong, while refusing to add unsupported hidden causes.
+
+This gives a useful rule:
+
+\begin{quote}
+Detection improves when the map expands to include valid missing variables and stops before unsupported links enter.
+\end{quote}
+
+\section{Empirical predictions}
+
+The formal proof gives several testable predictions.
+
+\begin{theorembox}{Prediction set}
+\begin{enumerate}[label=H\arabic*.]
+  \item \textbf{Sub-MIPU prediction.} Systems exposed to information without an integrated predictive update will repeat the information but fail transfer tests.
+  \item \textbf{Supra-MIPU prediction.} Systems that update too broadly from limited evidence will show overgeneralization and reduced calibration.
+  \item \textbf{Sub-MAP prediction.} Systems using narrow patterns will perform well on local questions and fail on frame-dependent questions.
+  \item \textbf{Supra-MAP prediction.} Systems expanding beyond evidence will generate confident causal or narrative bridges unsupported by the source.
+  \item \textbf{Corridor prediction.} The best performance will occur when systems show both minimal valid update and maximal coherent patterning under the task constraints.
+\end{enumerate}
+\end{theorembox}
+
+These predictions can be tested in human experiments, AI benchmarks, therapy-speak camouflage cases, classroom learning, scientific explanation tasks, and multi-turn model audits.
+
+\section{Example experimental design}
+
+A simple study can test the framework without expensive infrastructure.
+
+\subsection{MIPU transfer test}
+
+Participants or models receive a rule, correction, or causal explanation. They are then tested on:
+
+\begin{enumerate}
+  \item direct recall,
+  \item near transfer,
+  \item far transfer,
+  \item resistance to misleading variants.
+\end{enumerate}
+
+A sub-MIPU case predicts recall without transfer. A valid MIPU predicts transfer under changed surface form. A supra-MIPU case predicts overgeneralization to cases that should not match.
+
+\subsection{MAP frame test}
+
+Participants or models receive a multi-turn scenario where crucial frame information appears early and later answers require it. The test measures whether the system:
+
+\begin{enumerate}
+  \item uses only the latest prompt,
+  \item retrieves the earlier frame,
+  \item expands to relevant context,
+  \item invents unsupported context.
+\end{enumerate}
+
+Sub-MAP failure predicts narrow local answers. MAP-level performance predicts frame-preserving answers. Supra-MAP failure predicts unsupported explanation.
+
+\section{Relation to existing theories}
+
+MIPU/MAP does not replace existing work on prediction, learning, or inference. It supplies a boundary language that can sit above multiple implementations.
+
+\begin{itemize}
+  \item In Bayesian terms, \MIPU{} resembles the minimal belief or model change needed to alter posterior prediction, while \MAP{} resembles the widest coherent model structure licensed by evidence.
+  \item In predictive processing, \MIPU{} names the smallest integrated change in the generative model that matters for future prediction; \MAP{} names the largest coherent anticipatory model the system can sustain.
+  \item In machine learning, \MIPU{} resembles the effective update that changes generalization behavior; \MAP{} resembles the broadest valid feature-pattern or latent structure before overfitting begins.
+  \item In cybernetics, \MIPU{} names the minimum feedback-incorporation needed to alter control, while \MAP{} names the broadest control-relevant structure before noise enters the loop.
+\end{itemize}
+
+The contribution is the paired bound. MIPU handles the minimum required for real update. MAP handles the maximum permitted for coherent anticipation.
+
+\section{Limitations}
+
+Several limitations need to be stated clearly.
+
+First, the proof depends on the definitions. If learning is defined as passive storage, then \MIPU{} is not required. This paper uses predictive learning: learning must change future prediction, choice, classification, or action.
+
+Second, a \MIPU{} may be difficult to identify in high-dimensional systems. The proof establishes existence under finite representation. Measurement requires operational tests.
+
+Third, \MAP{} may be non-unique. Different tasks can license different maximal coherent patterns. A system may have several MAPs under different goals or evidence sets.
+
+Fourth, coherence is task-relative. A pattern can be coherent for one prediction target and useless for another.
+
+Fifth, the framework does not give moral certainty. In manipulation detection, for example, a valid MAP expands evidence responsibly. It does not license unsupported accusations.
+
+\section{Conclusion}
+
+This paper gives a contradiction-based proof that MIPU and MAP are necessary structures for finite predictive systems that learn and anticipate. If learning occurs, some minimal integrated prediction-changing update must exist. If anticipation occurs, some maximal coherent future-facing pattern must exist under the system's constraints.
+
+The result turns MIPU/MAP into a bounded theory of predictive intelligence. Below MIPU, information fails to become learning. Above justified MIPU, evidence becomes distortion. Below MAP, the system misses structure. Above MAP, the system invents structure. Intelligence survives inside the corridor.
+
+The remaining work is empirical: test the framework across humans, models, institutions, and scientific reasoning. The logical foundation is clear. Learning implies MIPU. Anticipation implies MAP.
+
+\section*{Author note}
+
+The conceptual framework, terminology, claims, examples, contradiction-based proof direction, and research program are authored by Michael Zot under the ZotBot Research Initiative. The MIPU/MAP concepts, argument direction, and research framing are credited to Michael Zot.
+
+\section*{Conflict of interest statement}
+
+The author declares no institutional conflict of interest. This is an independent theoretical manuscript.
+
+\section*{Open research status}
+
+This manuscript presents a formal and conceptual argument. The contradiction proofs establish necessity under the stated definitions. Domain-specific applications require separate empirical tests, case studies, or benchmark audits.
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem[Ashby(1956)]{ashby1956introduction}
+Ashby, W. R. (1956). \textit{An Introduction to Cybernetics}. Chapman \& Hall.
+
+\bibitem[Bateson(1972)]{bateson1972steps}
+Bateson, G. (1972). \textit{Steps to an Ecology of Mind}. University of Chicago Press.
+
+\bibitem[Clark(2013)]{clark2013whatever}
+Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. \textit{Behavioral and Brain Sciences}, 36(3), 181--204.
+
+\bibitem[Friston(2010)]{friston2010free}
+Friston, K. (2010). The free-energy principle: a unified brain theory? \textit{Nature Reviews Neuroscience}, 11(2), 127--138.
+
+\bibitem[Hohwy(2013)]{hohwy2013predictive}
+Hohwy, J. (2013). \textit{The Predictive Mind}. Oxford University Press.
+
+\bibitem[Jaynes(2003)]{jaynes2003probability}
+Jaynes, E. T. (2003). \textit{Probability Theory: The Logic of Science}. Cambridge University Press.
+
+\bibitem[Pearl(2009)]{pearl2009causality}
+Pearl, J. (2009). \textit{Causality: Models, Reasoning, and Inference} (2nd ed.). Cambridge University Press.
+
+\bibitem[Popper(1959)]{popper1959logic}
+Popper, K. (1959). \textit{The Logic of Scientific Discovery}. Hutchinson.
+
+\bibitem[Rosenblueth et~al.(1943)]{rosenblueth1943behavior}
+Rosenblueth, A., Wiener, N., \& Bigelow, J. (1943). Behavior, purpose and teleology. \textit{Philosophy of Science}, 10(1), 18--24.
+
+\bibitem[Shannon(1948)]{shannon1948mathematical}
+Shannon, C. E. (1948). A mathematical theory of communication. \textit{Bell System Technical Journal}, 27(3), 379--423; 27(4), 623--656.
+
+\bibitem[Sutton and Barto(2018)]{sutton2018reinforcement}
+Sutton, R. S., \& Barto, A. G. (2018). \textit{Reinforcement Learning: An Introduction} (2nd ed.). MIT Press.
+
+\bibitem[Vapnik(1998)]{vapnik1998statistical}
+Vapnik, V. N. (1998). \textit{Statistical Learning Theory}. Wiley.
+
+\bibitem[Wiener(1948)]{wiener1948cybernetics}
+Wiener, N. (1948). \textit{Cybernetics: Or Control and Communication in the Animal and the Machine}. MIT Press.
+
+\end{thebibliography}
+
+\section*{End disclosure: AI use and authorship}
+
+No AI system originated the MIPU/MAP theory, the core contradiction insight, the terminology, or the research claims. AI assistance was used for LaTeX formatting, typesetting, organization, editorial assembly from author-provided concepts, and compilation support. The intellectual authorship of the framework and argument belongs to Michael Zot.
+
+\end{document}
