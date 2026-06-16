@@ -1,0 +1,1 @@
+# A-Contradiction-Based-Proof-of-MIPU-and-MAP-as-Necessary-Structures-in-Predictive-Intelligence
